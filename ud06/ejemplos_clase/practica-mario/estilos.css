@@ -1,0 +1,109 @@
+/* Aventura de Super Mario: letra de videojuego, fondo del juego y tarjetas de personaje.
+   Va después de Bootstrap para poder cambiar sus colores. */
+
+* {
+  font-family: "Press Start 2P", monospace;
+}
+
+body {
+  background: url("img/fondo.jpg") no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* Una capa blanca por encima del fondo, para que se lea el texto. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.4);
+  z-index: -1;
+}
+
+h1, h2, h3 {
+  color: #ffd700;
+  text-shadow: 3px 3px 0 #000;
+}
+
+h2, h3 {
+  font-size: 18px;
+}
+
+.titulo-aventura {
+  display: inline-block;
+  margin: 10px auto 24px;
+  padding: 12px 20px;
+  font-size: 24px;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 10px;
+}
+
+/* El formulario, sobre un fondo claro para que se lea. */
+.caja {
+  padding: 20px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 10px;
+}
+
+select.form-select {
+  color: #ffd700;
+  background-color: #333;
+  border: 3px solid #ffd700;
+}
+
+.btn {
+  font-size: 12px;
+  box-shadow: 3px 3px 0 #000;
+}
+
+/* Las tarjetas de los personajes elegidos: la imagen y el nombre debajo. */
+.tarjeta {
+  width: 120px;
+  margin: 8px;
+  text-align: center;
+}
+
+.tarjeta img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.tarjeta p {
+  margin: 4px 0 0;
+  font-size: 11px;
+}
+
+/* La última aventura guardada en este navegador. */
+.ultima {
+  margin-top: 16px;
+  padding: 10px 14px;
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 10px;
+}
+
+.table {
+  font-size: 11px;
+}
+
+/* El botón de eliminar de cada fila: rojo de champiñón, que se hunde al pulsarlo. */
+.eliminar {
+  padding: 6px 10px;
+  font-size: 10px;
+  color: #fff;
+  background: #e52521;
+  border: 2px solid #000;
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 #000;
+  cursor: pointer;
+}
+
+.eliminar:hover {
+  background: #ff4b3e;
+}
+
+.eliminar:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}

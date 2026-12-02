@@ -22,6 +22,7 @@
 // 500 si falla algo en el servidor.
 
 require_once __DIR__ . '/conexion.php';
+$pdo = conectar('portatiles');
 
 $metodo  = $_SERVER['REQUEST_METHOD'];
 $id      = isset($_GET['id']) ? (int) $_GET['id'] : null;

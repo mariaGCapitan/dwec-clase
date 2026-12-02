@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aventura de Super Mario</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="mario.js"></script>
+</head>
+<body>
+  <main class="container py-4">
+    <div class="text-center">
+      <h1 class="titulo-aventura">Aventura de Super Mario</h1>
+    </div>
+
+    <form id="aventuraForm" class="caja">
+      <label for="nombreMundo" class="form-label">Nombre del mundo</label>
+      <input type="text" id="nombreMundo" class="form-control mb-3">
+
+      <label for="tipoPersonaje" class="form-label">Tipo de personaje</label>
+      <select id="tipoPersonaje" class="form-select mb-3">
+        <option value="">Escoge un tipo</option>
+      </select>
+
+      <label for="seleccionarPersonaje" class="form-label">Personaje</label>
+      <select id="seleccionarPersonaje" class="form-select mb-3">
+        <option value="">Escoge un personaje</option>
+      </select>
+
+      <button type="button" id="agregarPersonaje" class="btn btn-success">Añadir al equipo</button>
+
+      <h3 class="mt-4">Equipo de la aventura</h3>
+      <div id="personajesSeleccionados" class="d-flex flex-wrap"></div>
+
+      <button type="submit" class="btn btn-primary mt-3">Iniciar aventura</button>
+    </form>
+
+    <p id="ultima" class="ultima"></p>
+
+    <h2 class="mt-4">Aventuras guardadas</h2>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>Mundo</th>
+          <th>Héroes</th>
+          <th>Enemigo</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="tablaAventuras"></tbody>
+    </table>
+  </main>
+</body>
+</html>

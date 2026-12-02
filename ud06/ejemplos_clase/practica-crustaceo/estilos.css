@@ -1,0 +1,80 @@
+/* El Crustáceo Crujiente: fondo de mar, cabecera de cartel y comandas como tarjetas. */
+
+:root {
+  --mar: #8fd3f4;
+  --mar-oscuro: #1f6f9c;
+  --madera: #a0522d;
+  --rojo: #d7263d;
+  --amarillo: #ffd23f;
+  --arena: #f6e7c1;
+  --tinta: #2b2b2b;
+}
+
+body {
+  margin: 0;
+  font-family: "Nunito", system-ui, sans-serif;
+  color: var(--tinta);
+  background: linear-gradient(var(--mar), #c8ecfb 60%, var(--arena));
+  min-height: 100vh;
+}
+
+.cabecera {
+  text-align: center;
+  padding: 1.5rem 1rem 1rem;
+  background: var(--madera);
+  border-bottom: 8px solid var(--rojo);
+  color: var(--amarillo);
+}
+.cabecera h1 {
+  font-family: "Luckiest Guy", "Arial Black", sans-serif;
+  font-size: 2.6rem;
+  letter-spacing: 0.04em;
+  margin: 0;
+  text-shadow: 3px 3px 0 var(--rojo);
+}
+.cabecera p { margin: 0.3rem 0 0; color: #fff; }
+
+main { max-width: 760px; margin: 0 auto; padding: 1rem; }
+
+h2 { font-family: "Luckiest Guy", "Arial Black", sans-serif; color: var(--mar-oscuro); letter-spacing: 0.03em; }
+
+.caja {
+  background: #fff;
+  border: 3px solid var(--mar-oscuro);
+  border-radius: 14px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+form { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.campos { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; flex: 1; }
+
+input, select, button { font: inherit; padding: 0.4rem 0.7rem; border-radius: 8px; border: 2px solid var(--mar-oscuro); }
+button { background: var(--amarillo); border-color: var(--madera); font-weight: 700; cursor: pointer; }
+button:hover { background: var(--rojo); color: #fff; }
+
+/* Donde aparece la imagen del cliente elegido en el formulario. */
+.retrato img { width: 90px; height: 90px; }
+
+.aviso { background: var(--arena); border-left: 6px solid var(--madera); padding: 0.7rem 1rem; }
+.estado { font-weight: 700; color: var(--mar-oscuro); }
+
+.comandas { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.8rem; }
+.comanda {
+  background: #fff;
+  border: 3px solid var(--rojo);
+  border-radius: 14px;
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: center;
+}
+.comanda img { width: 80px; height: 80px; }
+.comanda p { margin: 0; font-weight: 700; }
+.comanda span { font-size: 0.9rem; text-transform: uppercase; color: var(--rojo); }
+
+/* Una comanda servida se queda más apagada. */
+.comanda.servida { border-color: #9aa; opacity: 0.6; }
+.comanda.servida span { color: #567; }

@@ -1,9 +1,9 @@
 <?php
-// Sesión de la API: http://localhost:8000/api/sesion.php
+// Sesión de la API del Crustáceo Crujiente: http://localhost:8000/api/crustaceo/sesion.php
 //
 //   POST   sesion.php   → inicia sesión. Recibe en el cuerpo, en JSON:
-//                           { "usuario": "secretaria", "clave": "gcapitan26" }
-//                         200 y { "token": "…", "nombre": "Secretaría" }
+//                           { "usuario": "calamardo", "clave": "clarinete" }
+//                         200 y { "token": "…", "nombre": "Calamardo" }
 //                         401 si el usuario o la contraseña no son correctos
 //   DELETE sesion.php   → cierra la sesión del token que llega en la cabecera
 //                         Authorization: Bearer …
@@ -13,7 +13,8 @@
 // El token es una cadena aleatoria de 64 caracteres. Se guarda en la tabla
 // sesiones y sirve hasta que se cierra la sesión.
 
-require_once __DIR__ . '/conexion.php';
+require_once __DIR__ . '/../conexion.php';
+$pdo = conectar('crustaceo');
 
 $metodo = $_SERVER['REQUEST_METHOD'];
 

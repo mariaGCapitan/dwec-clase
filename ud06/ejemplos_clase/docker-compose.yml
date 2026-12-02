@@ -1,20 +1,25 @@
-# Servidor de la UD6: Portátiles GCapitán.
+# Servidor de DWEC: el mismo para todos los ejemplos y prácticas de la unidad.
 #
 # Dos contenedores:
-#   web  · Apache con PHP. Sirve los archivos de esta carpeta (las páginas de
-#          los ejemplos y la API de la carpeta api/) en http://localhost:8000
-#   db   · MySQL con la base de datos «portatiles», creada con servidor/bbdd.sql
+#   dwec-web · Apache con PHP. Sirve los archivos de esta carpeta (las páginas
+#              y la API de la carpeta api/) en http://localhost:8000
+#   dwec-db  · MySQL, con una base de datos por tema. Cada una se crea con su
+#              .sql de servidor/sql/: «portatiles», «crustaceo» y «mario».
 #
 # Arrancar:                 docker compose up -d
 # Ver qué está en marcha:   docker compose ps
 # Parar (conserva datos):   docker compose down
 # Volver a los datos de partida: docker compose down -v  y después  docker compose up -d
+#
+# Los .sql solo se ejecutan la primera vez que se crea la base de datos. Si se
+# añade uno nuevo, hace falta docker compose down -v para que se cargue.
 
-name: portatiles-gcapitan
+name: dwec
 
 services:
   web:
     build: ./servidor
+    container_name: dwec-web
     ports:
       - "8000:80"
     volumes:
@@ -27,18 +32,18 @@ services:
 
   db:
     image: mysql:8.4
+    container_name: dwec-db
     environment:
       TZ: Europe/Madrid
       MYSQL_ROOT_PASSWORD: dwec
-      MYSQL_DATABASE: portatiles
       MYSQL_USER: dwec
       MYSQL_PASSWORD: dwec
     volumes:
-      - ./servidor/bbdd.sql:/docker-entrypoint-initdb.d/bbdd.sql:ro
+      - ./servidor/sql:/docker-entrypoint-initdb.d:ro
       - datos:/var/lib/mysql
-    # La web no arranca hasta que la tabla de portátiles existe y responde.
+    # La web no arranca hasta que la última base de datos está creada.
     healthcheck:
-      test: ["CMD", "mysql", "-h", "127.0.0.1", "-udwec", "-pdwec", "portatiles", "-e", "SELECT 1 FROM portatiles LIMIT 1"]
+      test: ["CMD", "mysql", "-h", "127.0.0.1", "-udwec", "-pdwec", "-e", "SELECT 1 FROM mario.aventuras LIMIT 1"]
       interval: 3s
       timeout: 3s
       retries: 40
