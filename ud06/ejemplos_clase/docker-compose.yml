@@ -4,7 +4,7 @@
 #   dwec-web · Apache con PHP. Sirve los archivos de esta carpeta (las páginas
 #              y la API de la carpeta api/) en http://localhost:8000
 #   dwec-db  · MySQL, con una base de datos por tema. Cada una se crea con su
-#              .sql de servidor/sql/: «portatiles», «crustaceo» y «mario».
+#              .sql de servidor/sql/: «portatiles» y «mario».
 #
 # Arrancar:                 docker compose up -d
 # Ver qué está en marcha:   docker compose ps
