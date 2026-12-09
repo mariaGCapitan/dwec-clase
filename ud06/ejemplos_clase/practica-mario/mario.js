@@ -158,7 +158,10 @@ async function cargarAventuras() {
             fila.remove();
         }
         for(const aventura of datos){
+            
             const fila = document.createElement("tr");
+            // const id = document.createElement("td");
+            // id.textContent = aventura.id;
             const mundo = document.createElement("td");
             mundo.textContent = aventura.nombreMundo;
             const heroes = document.createElement("td");
@@ -171,7 +174,7 @@ async function cargarAventuras() {
             const boton = document.createElement("button");
             boton.textContent = "Eliminar";
             boton.classList.add("eliminar");
-            console.log(aventura);
+            
             
             //boton.addEventListener("click", eliminarAventura);
             boton.addEventListener("click", () => eliminarAventura(aventura));
@@ -190,6 +193,43 @@ async function cargarAventuras() {
 }
 
 cargarAventuras();
+async function eliminarAventura(aventura) {
+    
+    const respuestaBorrar = await Swal.fire({
+            icon: "warning",
+            title: "¿Eliminar aventura?" ,
+            text: `Se eliminará - ${aventura.nombreMundo} con ${aventura.enemigo}`,
+            showCancelButton: true,
+            confirmButtonText: "Sí, eliminar",
+            cancelButtonText: "cancelar",
+        });
+    if(!respuestaBorrar.isConfirmed){ //Ha pulsado Cancelar
+        return;
+    }
+    try{//aventuras.php?id=3
+        const respuesta = await fetch(`/api/mario/aventuras.php?id=${aventura.id}`, 
+            {
+                method: "DELETE"
+            }
+        );
+        const datos = await respuesta.json();
+        if(!respuesta.ok){
+            throw new Error(datos.error);
+        }
+        Swal.fire({
+            icon: "success",
+            title: "Aventura Eliminada" ,
+            text: datos.mensaje,
+        });
+        cargarAventuras();//Repintar las aventuras que hay en la BBDD, que hay una menos
+    }catch(error){
+        Swal.fire({
+            icon: "error",
+            title: "No se han podido eliminar la aventura" ,
+            text: error.message
+        });
+    }
+}
 
 //Vamos a iniciar una nueva aventura, guardar los datos del formulario en la BBDD
 async function iniciarAvertura(evento) {
