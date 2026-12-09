@@ -10,6 +10,7 @@ const botoAnadir = document.querySelector("#agregarPersonaje");
 const equipo = document.querySelector("#personajesSeleccionados");
 const tabla = document.querySelector("#tablaAventuras");
 const campoMundo = document.querySelector("#nombreMundo");
+const formulario = document.querySelector("#aventuraForm");
 
 //Definimos los personajes para cuando se los pedimos la primera vez al servidor ya tenermos  guardados
 let personajes = [];
@@ -274,12 +275,22 @@ async function iniciarAvertura(evento) {
         });
         cargarAventuras();
 
+    //Dejar todo como al principio y repintamos
+        formulario.reset();
+        cargarPersonajes();
+        heroe1 = null;
+        heroe2 = null;
+        enemigo = null;
+        pintarEquipo();
+
     } catch (error) {
         Swal.fire({
             icon: "error",
-            title: " No se han podido cargar guarda la aventura" ,
+            title: "No se han podido cargar guarda la aventura" ,
             text: error.message
         });
     }
+
+
 }
-document.querySelector("#aventuraForm").addEventListener("submit", iniciarAvertura);
+formulario.addEventListener("submit", iniciarAvertura);
