@@ -1,0 +1,185 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background: #111 url("img/fondo.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+  margin: 0;
+  padding-bottom: 40px;
+}
+
+h1,
+h2 {
+  text-align: center;
+  text-shadow: 2px 2px 5px rgba(255, 140, 0, 0.8);
+}
+
+h1 {
+  margin-top: 30px;
+  font-size: 2rem;
+}
+
+/* Las secciones que se muestran y se ocultan desde JavaScript. */
+.oculto {
+  display: none;
+}
+
+/* Caja oscura semitransparente para cada bloque. */
+.caja {
+  margin: 20px auto;
+  max-width: 600px;
+  background-color: rgba(0, 0, 0, 0.65);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+/* Selección de país y luchador */
+#seleccion {
+  text-align: center;
+}
+
+#seleccion label,
+#ronda label {
+  display: block;
+  margin: 10px 0 5px;
+  font-weight: 600;
+}
+
+#seleccion select {
+  padding: 8px;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: none;
+  width: 90%;
+  max-width: 400px;
+}
+
+button {
+  display: block;
+  margin: 20px auto 0;
+  padding: 10px 20px;
+  font-family: inherit;
+  font-size: 1.1rem;
+  background-color: #ffc107;
+  color: #212529;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #e0a800;
+}
+
+/* Los dos luchadores */
+#luchadores {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+.img-combate {
+  width: 250px;
+  height: 250px;
+  object-fit: contain;
+  background-color: black;
+  border: 3px solid white;
+  border-radius: 12px;
+  padding: 5px;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
+
+#nombreJugador,
+#nombreOponente {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+/* Efecto para el luchador que pierde una ronda: se pone la clase tiembla
+   a su imagen y, al cabo de medio segundo, se quita. */
+.tiembla {
+  animation: temblar 0.5s;
+  border-color: red;
+  box-shadow: 0 0 20px red;
+}
+
+@keyframes temblar {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-10px); }
+  40%, 80% { transform: translateX(10px); }
+}
+
+/* La ronda */
+.opciones-paridad {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.opciones-paridad label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#numero {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  border-radius: 5px;
+  border: none;
+  font-size: 1.1rem;
+}
+
+#resultado {
+  color: yellow;
+  text-align: center;
+  text-shadow: 1px 1px 5px red;
+}
+
+#marcador {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+#revancha {
+  background-color: #28a745;
+  color: white;
+}
+
+#revancha:hover {
+  background-color: #218838;
+}
+
+/* El historial */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+th {
+  color: #ffc107;
+}
+
+td button {
+  margin: 0;
+  padding: 4px 10px;
+  font-size: 0.9rem;
+  background-color: #dc3545;
+  color: white;
+}
+
+td button:hover {
+  background-color: #b02a37;
+}

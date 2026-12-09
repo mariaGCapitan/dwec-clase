@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Torneo de pares o nones</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="torneo.js"></script>
+</head>
+<body>
+  <h1>Torneo de pares o nones</h1>
+
+  <section id="seleccion" class="caja">
+    <label for="pais">País</label>
+    <select id="pais">
+      <option value="">Elige un país</option>
+    </select>
+
+    <label for="personaje">Luchador</label>
+    <select id="personaje">
+      <option value="">Elige un luchador</option>
+    </select>
+
+    <button type="button" id="comenzarCombate">Comenzar combate</button>
+  </section>
+
+  <section id="combate" class="oculto">
+    <div id="luchadores">
+      <div>
+        <h3>Jugador</h3>
+        <img id="imgJugador" class="img-combate" alt="">
+        <p id="nombreJugador"></p>
+      </div>
+      <div>
+        <h3>Oponente</h3>
+        <img id="imgOponente" class="img-combate" alt="">
+        <p id="nombreOponente"></p>
+      </div>
+    </div>
+
+    <form id="ronda" class="caja" novalidate>
+      <div class="opciones-paridad">
+        <label><input type="radio" name="eleccion" value="pares"> Pares</label>
+        <label><input type="radio" name="eleccion" value="nones"> Nones</label>
+      </div>
+
+      <label for="numero">Elige un número del 1 al 5</label>
+      <input type="number" id="numero" min="1" max="5">
+
+      <button type="submit" id="jugarRonda">Jugar ronda</button>
+    </form>
+
+    <div id="resultado" class="caja">
+      <p id="resultadoTexto"></p>
+      <p id="marcador">Jugador: 0 | Oponente: 0</p>
+    </div>
+
+    <button type="button" id="revancha" class="oculto">Revancha</button>
+  </section>
+
+  <section id="historial" class="caja">
+    <h2>Historial de combates</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Jugador</th>
+          <th>Oponente</th>
+          <th>Ganador</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="tablaCombates"></tbody>
+    </table>
+  </section>
+</body>
+</html>
