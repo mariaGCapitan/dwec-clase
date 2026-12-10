@@ -146,15 +146,6 @@ button:hover {
   font-weight: 600;
 }
 
-#revancha {
-  background-color: #28a745;
-  color: white;
-}
-
-#revancha:hover {
-  background-color: #218838;
-}
-
 /* El historial */
 table {
   width: 100%;
@@ -182,4 +173,13 @@ td button {
 
 td button:hover {
   background-color: #b02a37;
+}
+
+/* El botón «Revancha» de cada fila, en verde */
+td button.revancha {
+  background-color: #28a745;
+}
+
+td button.revancha:hover {
+  background-color: #218838;
 }
