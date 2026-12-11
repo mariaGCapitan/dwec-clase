@@ -19,6 +19,8 @@ const nombreOponente = document.querySelector("#nombreOponente");
 const formRonda = document.querySelector("#ronda");
 const seleccion = document.querySelector("#seleccion");
 const combate = document.querySelector("#combate");
+const campoNumero = document.querySelector("#numero");
+const tabla = document.querySelector("#tablaCombates");
 
 //Cargamos paieses en el primer Select
 async function cargarPaises() {
@@ -93,6 +95,8 @@ async function comenzarCombate() {
         
         //Vamos a escoger uno random menos el que ya hemos escogido
         const posibles = datos.filter((p) => p.id !== Number(idJugador));
+        console.log(posibles);
+        
         //Me quedo con uno al azar, una posición al azar entre 0 y el tamaño de posibles
         const posicion = Math.floor(Math.random() * posibles.length);
         oponente = posibles[posicion];
@@ -119,4 +123,64 @@ function mostrarCombate(){
     seleccion.classList.add("oculto");
     combate.classList.remove("oculto");
 
+}
+function jugarRonda(evento){//SIN TERMINAR LAS COMPROBACIONES Y DIBUJO DE MATERIAL
+    evento.preventDefault();
+
+    //Que está marcado un radio button
+    const marcado = document.querySelector('input[name="eleccion"]:checked');
+    const jugada = marcado.value; //O pares o nones
+    const numero = Number(campoNumero.value);
+    
+    const numeroOponente = Math.floor(Math.random() * 5) + 1;//Número aleatorio entre 1 y 5
+    const suma = numero + numeroOponente;
+    let paridad = "";
+    if(suma% 2 === 0){
+        paridad = "pares";
+    }else{
+        paridad = "nones";
+    }
+    //Vemos si el jugador ha acertado
+    if(paridad === jugada){
+        rondasJugador++;
+        alert("Gana el jugador");
+    }else{
+        rondasOponente++;
+        alert("Gana el oponente :(");
+    }
+}
+
+//Vamos a definir el botón del formulario
+formRonda.addEventListener("submit", jugarRonda);
+
+async function cargarHistorial() {
+    try {
+        const respuesta = await fetch("/api/torneo/combates.php");
+        const datos = await respuesta.json();
+        if(!respuesta.ok){
+            throw new Error(datos.error);
+        }
+        //Borramos la tabla lo que tenía de antes
+        for(const fila of tabla.querySelectorAll("tr")){
+            fila.remove();
+        }
+        for(const combate of datos){
+            const fila = document.createElement("tr");
+            const fecha = document.createElement("td");
+            fecha.textContent = combate.fecha;
+            const celdaJugador = document.createElement("td");
+            celdaJugador.textContent = combate.jugador;
+            const celdaOponente = document.createElement("td");
+            celdaOponente.textContent = combate.oponente;
+            const celdaGanador = document.createElement("td");
+            celdaGanador.textContent = combate.ganador;
+            const celdaRevancha = document.createElement("td");
+            const botonRevancha = document.createElement("button");
+            botonRevancha.textContent = "Revancha";
+            botonRevancha.classList.add("revancha");
+            botonRevancha.addEventListener("click", revancha);
+        }
+    } catch (error) {
+        
+    }
 }
