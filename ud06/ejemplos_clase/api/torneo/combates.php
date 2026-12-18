@@ -98,6 +98,7 @@ switch ($metodo) {
         $pdo->prepare('INSERT INTO combates (jugador, oponente, ganador) VALUES (?, ?, ?)')
             ->execute([$jugador, $oponente, $ganador]);
         responder(201, buscar($pdo, (int) $pdo->lastInsertId()));
+        
 
     case 'PUT':
         if ($id === null) {

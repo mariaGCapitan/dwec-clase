@@ -30,6 +30,13 @@ const marcador = document.querySelector("#marcador");
 
 //Cargamos paieses en el primer Select
 async function cargarPaises() {
+    //Primero limpiar el select por si ya tiuene algo
+    selectPais.textContent = "";
+    const opcion = document.createElement("option");
+    opcion.value = "";
+    opcion.textContent = "Elige un país";
+    selectPais.append(opcion);
+
     try {
         const respuesta = await fetch("/api/torneo/paises.php");
         //La API contesta en JSON también los errores
@@ -173,10 +180,12 @@ function terminarCombate(){
     alert();//Para darme tiempo a lo que ha pasado, HAY QUE QUITARLO
     formRonda.classList.add("oculto");
     seleccion.classList.remove("oculto");
+    combate.classList.add("oculto");
     rondasJugador = 0;
     rondasOponente = 0;
     guardarCombate();
-    
+    cargarPaises();//Limpiar los selects
+    cargarPersonajes();
 }
 //Guardará combate sea uno nuevo o una revancha
 async function guardarCombate() {
@@ -281,10 +290,26 @@ async function revancha(combate) {
         idRevancha = combate.id;
 
     } catch (error) {
-        
+        Swal.fire({ icon: "error", title: "No se ha podido cargar la revancha", text: error.message });
     }
 }
 
-async function eliminarCombate(params) {
-    
+async function eliminarCombate(combate) {
+    const confirmar = await Swal.fire({ icon: "warning", title: "¿Eliminar combate?", text: "Seguro que quieres eliminar este combate?", showCancelButton:true,  confirmButtonText: "Sí, eliminar",cancelButtonText: "Cancelar" });
+    if(!confirmar.isConfirmed){
+        return;
+    }
+    try {
+        const respuesta = await fetch(`/api/torneo/combates.php?id=${combate.id}`,{
+            method: "DELETE"
+        })
+        const datos = await respuesta.json();
+        if(!respuesta.ok){
+            throw new Error(datos.error);
+        }
+        Swal.fire({ icon: "success", title: "Eliminado", text: datos.mensaje });
+        cargarHistorial();
+    } catch (error) {
+        Swal.fire({ icon: "error", title: "No se ha podido eliminar el combate", text: error.message });
+    }
 }
